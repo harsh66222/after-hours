@@ -10,7 +10,7 @@ test('local storefront and commerce integration',async t=>{
  await mkdir(path.join(root,'work'),{recursive:true});
  const directory=await mkdtemp(path.join(root,'work','test-'));
  const port=3217;
- const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',String(port)],{cwd:root,env:{...process.env,AH_DATA_DIR:directory,NEXT_TELEMETRY_DISABLED:'1'},stdio:['ignore','pipe','pipe']});
+ const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',String(port)],{cwd:root,env:{...process.env,AH_DATA_DIR:directory,AH_BACKEND:'local',NEXT_TELEMETRY_DISABLED:'1'},stdio:['ignore','pipe','pipe']});
  let log='';server.stdout.on('data',x=>log+=x);server.stderr.on('data',x=>log+=x);
  t.after(()=>server.kill());const base=`http://127.0.0.1:${port}`;
  let up=false;for(let i=0;i<100;i++){try{if((await fetch(base+'/api/catalog')).ok){up=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(up,log);

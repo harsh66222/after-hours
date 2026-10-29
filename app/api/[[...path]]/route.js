@@ -4,6 +4,7 @@ import { transaction, hashPassword, checkPassword } from '../../../lib/db';
 import {demoReviews,ratingSummary} from '../../../lib/worlds';
 import {parseProduct,productImage} from '../../../lib/products';
 import {storeImage,readImage} from '../../../lib/uploads';
+import {cloudGet,cloudPost} from '../../../lib/cloud';
 export const runtime='nodejs';
 const attempts=new Map();
 function error(message,status=400){return NextResponse.json({error:message},{status});}
@@ -23,6 +24,8 @@ function clean(s,max=200){return typeof s==='string'?s.trim().slice(0,max):'';}
 function viewOrder(o){const {paymentToken,...safe}=o;return safe;}
 export async function GET(req,{params}){
  const route=(await params).path?.join('/')||'';
+ if(process.env.AH_BACKEND==='supabase')return cloudGet(req,route);
+ if(process.env.NODE_ENV==='production'&&process.env.VERCEL)return error('Cloud backend must be configured before this site can open.',503);
  if(route.startsWith('media/')){const data=await readImage(route.slice(6));return data?new NextResponse(data,{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}}):error('Image not found.',404);}
  return transaction(db=>{
   if(route==='catalog')return NextResponse.json({products:db.products.filter(p=>p.active).map(p=>({...p,rating:ratingSummary([...demoReviews(p.id),...db.reviews.filter(r=>r.productId===p.id)])})),story:db.story,demo:true});
@@ -35,6 +38,8 @@ export async function GET(req,{params}){
 export async function POST(req,{params}){
  if(!sameOrigin(req))return error('Request origin not allowed.',403);
  const route=(await params).path?.join('/')||'';
+ if(process.env.AH_BACKEND==='supabase')return cloudPost(req,route);
+ if(process.env.NODE_ENV==='production'&&process.env.VERCEL)return error('Cloud backend must be configured before this site can open.',503);
  if(route==='admin/upload'){
   if(!(await transaction(db=>auth(db,req))))return error('Please sign in.',401);
   if(Number(req.headers.get('content-length')||0)>6*1024*1024)return error('Image upload is too large.',413);
