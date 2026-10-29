@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_STORE_CLOUD = "true"
+
+# Netlify automatically applies its Next.js adapter. Backend credentials and
+# AH_BACKEND are configured as scoped site environment variables, not in Git.

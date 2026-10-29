@@ -8,4 +8,5 @@ work/
 .env*
 !.env.example
 .vercel/
+.netlify/
 
