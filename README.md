@@ -1,8 +1,8 @@
 # AFTER HOURS — perfume storefront
 
-Cloud migration is in progress. The Supabase catalog/admin adapter and protected image storage are implemented. Checkout remains closed in cloud mode. Read [LAUNCH.md](LAUNCH.md) for the current setup and remaining launch work. The local-demo instructions below apply when `AH_BACKEND` is not `supabase`.
+Live preview: https://after-hours-perfumes.netlify.app. The Supabase catalog/admin adapter and protected image storage are implemented. Checkout remains closed in cloud mode. Read [LAUNCH.md](LAUNCH.md) for the current setup and remaining sales-launch work. The local-demo instructions below apply when `AH_BACKEND` is not `supabase`.
 
-A working local Next.js storefront and backend, based on the approved light ivory perfume concepts. **Not hosted or deployed.**
+A Next.js storefront and backend based on the approved light ivory perfume concepts, with separate cloud-preview and local-demo modes.
 
 ## Start on Windows
 

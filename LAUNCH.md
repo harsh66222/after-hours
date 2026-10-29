@@ -1,5 +1,11 @@
 # Cloud preview and launch status
 
+Hosted preview: https://after-hours-perfumes.netlify.app
+
+Admin: https://after-hours-perfumes.netlify.app/admin (use the provisioned Supabase account).
+
+Netlify Free is connected to `harsh66222/after-hours`, branch `main`, through a read-only deploy key and push webhook. Scoped environment variables configure Supabase. No domain or paid plan was purchased. This is a coming-soon preview, not a checkout accepting orders.
+
 ## Implemented
 
 - Set `AH_BACKEND=supabase` and `NEXT_PUBLIC_STORE_CLOUD=true` together.
@@ -10,7 +16,7 @@
 - One-hour HttpOnly admin access cookies; Supabase verifies sessions server-side. Re-login after expiry. Public setup and cloud simulated payments are disabled.
 - No invented reviews/ratings in cloud mode. Public review submission is closed pending launch moderation and abuse protection.
 - Cloud checkout is closed in both UI and API. No payment or delivery details are accepted in the preview.
-- Vercel refuses local-file backend operation, preventing accidental deployment of the local demo API.
+- Netlify and Vercel refuse local-file backend operation, preventing accidental deployment of the local demo API.
 
 ## Private configuration
 
@@ -22,6 +28,6 @@ Use `.env.example` as a template for local `.env.local` and Vercel project envir
 
 ## Still needed before sales
 
-Provision and test the owner's admin account. Finish real payment integration, transactional inventory reservations, verified webhooks, durable guest order status, email confirmations and recovery, refunds, monitoring and backups. `store_orders` is prepared but this preview intentionally cannot create paid orders. Add approved business contact details, actual prices and products, delivery and return policies. Confirm hosting plan permits commercial use. Enable indexing only when final public content is approved.
+The owner's admin account is provisioned; a browser-authenticated admin write/upload check remains to be completed. Finish real payment integration, transactional inventory reservations, verified webhooks, durable guest order status, email confirmations and recovery, refunds, monitoring and backups. `store_orders` is prepared but this preview intentionally cannot create paid orders. Add approved business contact details, actual prices and products, delivery and return policies. Enable indexing only when final public content is approved.
 
 Do not describe this preview as a store accepting real orders.
