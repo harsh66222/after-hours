@@ -8,6 +8,8 @@ Netlify Free is connected to `harsh66222/after-hours`, branch `main`, through a 
 
 ## Implemented
 
+- Customer account UI and server-side Auth lifecycle: login, signup preparation, email confirmation, resend, reset, current-password-confirmed changes, refresh and logout. Public email operations remain unavailable pending custom SMTP. See `AUTH-SETUP.md`.
+
 - Set `AH_BACKEND=supabase` and `NEXT_PUBLIC_STORE_CLOUD=true` together.
 - Supabase catalog, brand story, admin login, product edits and image uploads.
 - `supabase/migrations/001_cloud.sql` adds RLS-protected store tables and a public image bucket with admin-only upload permissions. Apply once after the existing products table.
