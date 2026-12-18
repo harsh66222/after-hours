@@ -1,5 +1,7 @@
 # AFTER HOURS — perfume storefront
 
+This repo is built with an agent team.
+
 Live preview: https://after-hours-perfumes.netlify.app. The Supabase catalog/admin adapter and protected image storage are implemented. Checkout remains closed in cloud mode. Read [LAUNCH.md](LAUNCH.md) for the current setup and remaining sales-launch work. The local-demo instructions below apply when `AH_BACKEND` is not `supabase`.
 
 Customer accounts: `/login`, `/signup`, `/account` and password recovery pages are implemented. Existing verified users can sign in. Public signup and email sending remain gated until a custom sender is connected; see [AUTH-SETUP.md](AUTH-SETUP.md). Tests cover the authentication lifecycle with a mock provider, not real email delivery.
